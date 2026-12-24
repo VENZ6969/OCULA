@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>OCULA</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Большой полупрозрачный контур глаза на заднем фоне -->
+  <svg class="bg-watermark-eye" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+    <path d="M16 80C46 28 81 12 120 12C159 12 194 28 224 80C194 132 159 148 120 148C81 148 46 132 16 80Z" stroke="#38BDF8" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="120" cy="80" r="36" stroke="#F8FAFC" stroke-width="5"/>
+    <circle cx="120" cy="80" r="13" fill="#38BDF8"/>
+  </svg>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-name" aria-label="OCULA">
+        <svg class="logo-eye-o" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M2.5 16C6.8 8.4 11.4 5.5 16 5.5C20.6 5.5 25.2 8.4 29.5 16C25.2 23.6 20.6 26.5 16 26.5C11.4 26.5 6.8 23.6 2.5 16Z" stroke="#38BDF8" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="4.8" stroke="#F8FAFC" stroke-width="2.4"/>
+          <circle cx="16" cy="16" r="2" fill="#38BDF8"/>
+        </svg><span>CULA</span>
+      </div>
+      <div class="brand-sub">Доступность и защита зрения</div>
+    </div>
+    <button id="btn-reset" class="reset-btn" title="Сбросить все изменения страницы">↺ Сброс</button>
+  </header>
+
+  <!-- Навигация по 4 вкладкам со скользящим индикатором -->
+  <nav class="tabs" role="tablist">
+    <div id="tab-indicator" class="tab-indicator"></div>
+    <button class="tab-btn active" data-tab="text" role="tab">Текст</button>
+    <button class="tab-btn" data-tab="screen" role="tab">Экран</button>
+    <button class="tab-btn" data-tab="health" role="tab">Здоровье и ИИ</button>
+    <button class="tab-btn" data-tab="settings" role="tab">Настройки</button>
+  </nav>
+
+  <!-- Предупреждение о служебной странице -->
+  <div id="restricted-banner" class="alert-banner hidden" role="alert">
+    <strong>Служебная страница браузера</strong>
+    <span>Внутренние страницы (<code>browser://</code>, <code>chrome://</code>) защищены от изменений. Откройте любой обычный сайт.</span>
+  </div>
+
+  <!-- ВКЛАДКА 1: ТЕКСТ -->
+  <main id="tab-text" class="tab-pane active">
+    <section class="card">
+      <div class="slider-header">
+        <span class="slider-title">Масштаб страницы</span>
+        <span id="val-zoom" class="slider-value">100%</span>
+      </div>
+      <div class="slider-row">
+        <button class="step-btn" data-target="slider-zoom" data-step="-5" aria-label="Уменьшить масштаб">−</button>
+        <input type="range" id="slider-zoom" min="100" max="200" step="5" value="100">
+        <button class="step-btn" data-target="slider-zoom" data-step="5" aria-label="Увеличить масштаб">+</button>
+      </div>
+
+      <div class="slider-header">
+        <span class="slider-title">Междустрочный интервал</span>
+        <span id="val-space" class="slider-value">Норма</span>
+      </div>
+      <div class="slider-row no-mb">
+        <button class="step-btn" data-target="slider-space" data-step="-10" aria-label="Уменьшить интервал">−</button>
+        <input type="range" id="slider-space" min="100" max="250" step="10" value="100">
+        <button class="step-btn" data-target="slider-space" data-step="10" aria-label="Увеличить интервал">+</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Удобство чтения и навигации</div>
+      <div class="btn-stack">
+        <button id="btn-dys" class="toggle-btn">
+          <span>🔤 Шрифт для дислексиков</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+        <button id="btn-links" class="toggle-btn">
+          <span>🔗 Подсветка всех ссылок</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+        <button id="btn-cursor" class="toggle-btn">
+          <span>🖱️ Огромный контрастный курсор</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+        <button id="btn-audio" class="toggle-btn">
+          <span>🔊 Чтение текста по клику</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ВКЛАДКА 2: ЭКРАН -->
+  <section id="tab-screen" class="tab-pane">
+    <section class="card">
+      <div class="slider-header">
+        <span class="slider-title">Контрастность</span>
+        <span id="val-contrast" class="slider-value">100%</span>
+      </div>
+      <div class="slider-row">
+        <button class="step-btn" data-target="slider-contrast" data-step="-10" aria-label="Уменьшить контраст">−</button>
+        <input type="range" id="slider-contrast" min="100" max="300" step="10" value="100">
+        <button class="step-btn" data-target="slider-contrast" data-step="10" aria-label="Увеличить контраст">+</button>
+      </div>
+
+      <div class="slider-header">
+        <span class="slider-title">Яркость</span>
+        <span id="val-brightness" class="slider-value">100%</span>
+      </div>
+      <div class="slider-row">
+        <button class="step-btn" data-target="slider-brightness" data-step="-5" aria-label="Уменьшить яркость">−</button>
+        <input type="range" id="slider-brightness" min="50" max="150" step="5" value="100">
+        <button class="step-btn" data-target="slider-brightness" data-step="5" aria-label="Увеличить яркость">+</button>
+      </div>
+
+      <div class="slider-header">
+        <span class="slider-title">Размытие картинок</span>
+        <span id="val-blur" class="slider-value">0 px</span>
+      </div>
+      <div class="slider-row no-mb">
+        <button class="step-btn" data-target="slider-blur" data-step="-1" aria-label="Уменьшить размытие">−</button>
+        <input type="range" id="slider-blur" min="0" max="10" step="1" value="0">
+        <button class="step-btn" data-target="slider-blur" data-step="1" aria-label="Увеличить размытие">+</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Цветовые и контрастные режимы</div>
+      <div class="btn-stack">
+        <button id="btn-invert" class="toggle-btn">
+          <span>⚫ Высокий контраст (Инверсия)</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+        <button id="btn-cataract" class="toggle-btn">
+          <span>🟡 Черно-желтый режим</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+        <button id="btn-night" class="toggle-btn">
+          <span>🌙 Ночной режим (Тёплый свет)</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+        <button id="btn-hideimg" class="toggle-btn">
+          <span>🖼️ Скрыть все изображения</span>
+          <span class="status-pill">ВЫКЛ</span>
+        </button>
+      </div>
+
+      <div class="section-label mt-12">Режимы дальтонизма</div>
+      <div class="grid-3">
+        <button id="btn-prot" class="chip-btn">Протан</button>
+        <button id="btn-deut" class="chip-btn">Дейтер</button>
+        <button id="btn-trit" class="chip-btn">Тритан</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ВКЛАДКА 3: ЗДОРОВЬЕ И ИИ -->
+  <section id="tab-health" class="tab-pane">
+    <!-- Модуль ИИ -->
+    <section id="module-ai" class="card">
+      <div class="section-label">ИИ-ПОМОЩНИК</div>
+      <div id="ai-no-key-notice" class="inline-notice hidden">
+        <span>Для работы ИИ выберите нейросеть и укажите API-ключ в настройках</span>
+        <button id="btn-goto-settings-key" class="link-btn">Настройки →</button>
+      </div>
+
+      <div class="btn-stack">
+        <button id="btn-ai-summary" class="action-btn">
+          <span>✨ Суть выделенного текста</span>
+        </button>
+        <button id="btn-ai-image" class="action-btn">
+          <span>🖼️ Описать картинку на странице</span>
+        </button>
+      </div>
+
+      <div id="ai-status" class="status-msg hidden"></div>
+
+      <div id="ai-result-card" class="result-card hidden">
+        <div class="result-header">
+          <span id="ai-result-title">Результат ИИ</span>
+          <button id="btn-ai-close" class="icon-mini-btn" title="Закрыть">✕</button>
+        </div>
+        <div id="ai-result-text" class="result-body"></div>
+        <div class="result-actions">
+          <button id="btn-ai-speak" class="mini-accent-btn">🔊 Озвучить</button>
+          <button id="btn-ai-copy" class="mini-ghost-btn">📋 Копировать</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-disabled-notice" class="card disabled-card hidden">
+      <span>Модуль ИИ отключён в настройках.</span>
+      <button id="btn-goto-settings-ai" class="link-btn">Включить →</button>
+    </section>
+
+    <!-- Модуль Разминки -->
+    <section id="module-gym" class="card">
+      <div class="section-label">Защита зрения</div>
+      <button id="btn-gym" class="accent-btn">
+        <span>👁️ Запустить живую разминку</span>
+      </button>
+      <div class="gym-meta">
+        <span>Аветисов + правило «20-20-20» + голос</span>
+        <span id="gym-reminder-status" class="reminder-badge">Напоминания: 20 мин</span>
+      </div>
+    </section>
+
+    <section id="gym-disabled-notice" class="card disabled-card hidden">
+      <span>Модуль разминки для глаз отключён в настройках.</span>
+      <button id="btn-goto-settings-gym" class="link-btn">Включить →</button>
+    </section>
+  </section>
+
+  <!-- ВКЛАДКА 4: НАСТРОЙКИ -->
+  <section id="tab-settings" class="tab-pane">
+    <section class="card">
+      <div class="section-label">Модуль ИИ-помощника</div>
+
+      <label class="switch-row">
+        <span>Включить ИИ-функции</span>
+        <input type="checkbox" id="toggle-ai-enabled" class="switch-input" checked>
+      </label>
+
+      <div class="field-group">
+        <label for="select-ai-provider" class="field-label">Нейросеть</label>
+        <select id="select-ai-provider" class="select-input">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="kimi">Kimi (Moonshot AI)</option>
+          <option value="deepseek">DeepSeek</option>
+        </select>
+
+        <label for="input-api-key" class="field-label mt-10">API-ключ</label>
+        <div class="key-row">
+          <input type="password" id="input-api-key" class="text-input" placeholder="Вставьте ключ...">
+          <button id="btn-toggle-key" class="icon-btn" title="Показать / скрыть ключ">👁️</button>
+          <button id="btn-save-key" class="save-btn">Сохранить</button>
+        </div>
+        <div id="key-save-status" class="hint-text">Ключ хранится локально в вашем браузере.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Разминка и напоминания</div>
+
+      <label class="switch-row">
+        <span>Включить модуль разминки</span>
+        <input type="checkbox" id="toggle-gym-enabled" class="switch-input" checked>
+      </label>
+
+      <div class="field-group">
+        <label for="select-reminder" class="field-label">Интервал напоминаний</label>
+        <select id="select-reminder" class="select-input">
+          <option value="0">Выключены</option>
+          <option value="20">Каждые 20 минут (20-20-20)</option>
+          <option value="30">Каждые 30 минут</option>
+          <option value="45">Каждые 45 минут</option>
+          <option value="60">Каждый час (60 минут)</option>
+          <option value="custom">Свой интервал (мин)...</option>
+        </select>
+
+        <div id="custom-interval-wrap" class="custom-row hidden">
+          <input type="number" id="input-custom-minutes" class="text-input" min="1" max="180" value="25" placeholder="Мин">
+          <button id="btn-save-custom-minutes" class="save-btn">Применить</button>
+        </div>
+        <div id="reminder-save-status" class="hint-text">Напоминание появляется поверх активной вкладки.</div>
+      </div>
+    </section>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
